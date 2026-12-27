@@ -1,0 +1,21 @@
+{
+  "name": "SILVIA — Her Little Universe",
+  "short_name": "SILVIA",
+  "description": "A little universe made with love for Silvia",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff8f7",
+  "theme_color": "#f7e8e7",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

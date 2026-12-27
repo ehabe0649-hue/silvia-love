@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7e8e7">
+  <meta name="description" content="SILVIA — Her Little Universe">
+  <title>SILVIA | Her Little Universe</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+    :root{
+      --ink:#604b50;--muted:#967d82;--rose:#b97987;--rose-deep:#965f70;
+      --cream:#fffaf6;--glass:rgba(255,250,248,.78);--gold:#c7a16b;
+      --line:rgba(169,119,128,.17);--shadow:0 18px 55px rgba(105,68,76,.12);
+      --serif:"Cormorant Garamond",Georgia,serif;--arabic:"Amiri",serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;color:var(--ink);font-family:Manrope,Arial,sans-serif;background:#f8eeee;overflow-x:hidden}
+    button,input,textarea{font:inherit}
+    button{cursor:pointer}
+    .scene{position:fixed;inset:0;z-index:-3;overflow:hidden;background:
+      radial-gradient(ellipse at 15% 15%,rgba(255,255,255,.95),transparent 34%),
+      radial-gradient(ellipse at 85% 20%,rgba(244,211,214,.8),transparent 35%),
+      linear-gradient(135deg,#f8e9e8,#fff8f1 52%,#f2dfe5)}
+    .scene:before,.scene:after{content:"";position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(3px);opacity:.48;animation:drift 24s ease-in-out infinite alternate}
+    .scene:before{background:radial-gradient(circle,rgba(255,255,255,.9),rgba(224,171,181,.1) 60%,transparent 70%);top:-25vmax;left:-15vmax}
+    .scene:after{background:radial-gradient(circle,rgba(255,236,214,.8),rgba(190,132,149,.08) 60%,transparent 70%);bottom:-30vmax;right:-15vmax;animation-delay:-9s}
+    @keyframes drift{to{transform:translate(8vw,7vh) scale(1.12)}}
+    .particles{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+    .particle{position:absolute;bottom:-40px;color:rgba(177,111,130,.34);font-size:18px;animation:floatUp linear infinite;text-shadow:0 0 18px rgba(255,255,255,.9)}
+    @keyframes floatUp{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}12%{opacity:.8}85%{opacity:.6}100%{transform:translate3d(45px,-115vh,0) rotate(220deg);opacity:0}}
+    .topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:13px clamp(16px,4vw,46px);background:rgba(255,250,248,.58);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.7)}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+    .brand-mark{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#f0d8dc);color:var(--rose-deep);box-shadow:0 4px 18px #a66c7b22;font-size:18px}
+    .brand-name{font-family:var(--serif);font-size:25px;letter-spacing:2px;color:#956575;line-height:1}
+    .brand-sub{font-size:9px;letter-spacing:2px;color:#a98b8f;margin-top:4px;direction:ltr}
+    .top-actions{display:flex;gap:8px;align-items:center}
+    .icon-btn{border:1px solid var(--line);background:rgba(255,255,255,.55);color:var(--rose-deep);width:39px;height:39px;border-radius:50%;display:grid;place-items:center;transition:.25s}
+    .icon-btn:hover{transform:translateY(-2px);background:#fff;box-shadow:var(--shadow)}
+    .layout{width:min(1180px,calc(100% - 34px));margin:0 auto;padding:30px 0 70px}
+    .hero{position:relative;min-height:330px;border:1px solid rgba(255,255,255,.82);border-radius:34px;overflow:hidden;display:grid;place-items:center;text-align:center;padding:42px 20px;background:
+      linear-gradient(120deg,rgba(255,250,247,.82),rgba(255,239,240,.52)),
+      radial-gradient(circle at 50% 110%,rgba(191,132,147,.22),transparent 48%);box-shadow:var(--shadow)}
+    .hero:before{content:"";position:absolute;inset:12px;border:1px solid rgba(190,151,111,.28);border-radius:26px;pointer-events:none}
+    .hero-orbit{position:absolute;width:250px;height:250px;border:1px solid rgba(188,143,151,.2);border-radius:50%;animation:spin 38s linear infinite}
+    .hero-orbit:before,.hero-orbit:after{content:"✦";position:absolute;color:#c8a36f;font-size:17px}
+    .hero-orbit:before{top:18px;left:38px}.hero-orbit:after{bottom:25px;right:28px}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .hero-content{position:relative;z-index:1;max-width:650px}
+    .eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#b18b80;direction:ltr}
+    .hero h1{font-family:var(--serif);font-size:clamp(54px,10vw,94px);font-weight:500;letter-spacing:3px;color:#986879;margin:13px 0 0;line-height:.95;direction:ltr;text-shadow:0 8px 24px rgba(167,112,128,.13)}
+    .hero .arabic-title{font-family:var(--arabic);font-size:30px;color:#9f7480;margin:13px 0 5px}
+    .hero p{font-family:var(--arabic);font-size:21px;line-height:1.8;color:#80686e;margin:8px auto 22px}
+    .primary{border:0;border-radius:30px;padding:13px 24px;color:#fff;background:linear-gradient(110deg,#bd8491,#a86d7c);box-shadow:0 9px 25px rgba(166,103,121,.24);transition:.25s}
+    .primary:hover{transform:translateY(-2px);box-shadow:0 13px 30px rgba(166,103,121,.3)}
+    .section-head{display:flex;align-items:end;justify-content:space-between;margin:36px 3px 16px;gap:12px}
+    .section-head h2{font-family:var(--serif);font-size:32px;font-weight:600;color:#936676;margin:0;direction:ltr}
+    .section-head p{font-family:var(--arabic);font-size:16px;color:var(--muted);margin:3px 0 0}
+    .today-card{display:grid;grid-template-columns:1fr auto;gap:15px;align-items:center;padding:22px 24px;border-radius:24px;background:var(--glass);backdrop-filter:blur(16px);border:1px solid #fff;box-shadow:var(--shadow)}
+    .today-label{font-size:10px;letter-spacing:2px;color:#b28d75;direction:ltr}
+    .today-card h3{font-family:var(--arabic);font-size:24px;font-weight:400;margin:7px 0;color:#8e6571}
+    .today-card p{font-family:var(--arabic);font-size:17px;line-height:1.7;margin:0;color:#816c70}
+    .sun-mark{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#f5e3e3);font-size:27px;box-shadow:inset 0 0 0 1px #fff,0 5px 20px #b9829020}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .feature{position:relative;min-height:154px;text-align:right;padding:21px;border-radius:23px;border:1px solid rgba(255,255,255,.9);background:rgba(255,252,250,.67);backdrop-filter:blur(13px);box-shadow:0 9px 30px rgba(112,75,82,.07);transition:transform .28s,box-shadow .28s;overflow:hidden;color:var(--ink)}
+    .feature:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .feature:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(229,188,191,.22),transparent 70%);left:-40px;bottom:-60px}
+    .feature-icon{width:45px;height:45px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#f4e4e6);font-size:22px;margin-bottom:13px;box-shadow:0 5px 15px #a96d7b12}
+    .feature strong{display:block;font-family:var(--arabic);font-size:20px;font-weight:400;color:#936a76}
+    .feature small{display:block;font-family:var(--arabic);font-size:14px;color:#a18b8d;margin-top:4px}
+    .feature .arrow{position:absolute;left:18px;top:24px;color:#c19b8d;font-size:18px}
+    .bottom-note{text-align:center;margin:35px auto 0;font-family:var(--serif);font-size:19px;letter-spacing:1px;color:#b28a91;direction:ltr}
+    .panel{display:none;animation:appear .45s ease both}
+    @keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+    .panel.active{display:block}
+    .panel-card{background:rgba(255,252,250,.82);border:1px solid #fff;border-radius:26px;padding:clamp(18px,4vw,30px);box-shadow:var(--shadow);backdrop-filter:blur(15px)}
+    .back{border:0;background:transparent;color:#9e7180;padding:8px 0 18px;font-family:var(--arabic);font-size:17px}
+    .panel-title{font-family:var(--serif);font-size:38px;color:#986a79;margin:0 0 4px;direction:ltr}
+    .panel-desc{font-family:var(--arabic);color:#967d82;font-size:17px;margin:0 0 20px}
+    .upload-row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+    .soft-btn{border:1px solid #ead6d9;border-radius:25px;background:#fff8f7;color:#986a79;padding:10px 16px}
+    .soft-btn:hover{background:#f7e9e9}
+    .field{width:100%;border:1px solid #ead9dc;background:#fffdfb;border-radius:14px;padding:13px;color:var(--ink);margin:6px 0 12px;outline:none}
+    .field:focus{border-color:#c18d9a;box-shadow:0 0 0 3px #c18d9a20}
+    .media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:18px}
+    .media-item{border-radius:16px;overflow:hidden;background:#fff4f3;border:1px solid #f0e1e2;min-height:100px}
+    .media-item img{width:100%;height:140px;object-fit:cover;display:block}
+    .media-item audio{width:100%;padding:10px}
+    .media-item p{font-family:var(--arabic);font-size:13px;padding:0 10px}
+    .empty{padding:22px;border:1px dashed #dfc5ca;border-radius:16px;text-align:center;color:#a48a8e;font-family:var(--arabic);line-height:1.8}
+    .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#795c64;color:white;padding:11px 18px;border-radius:25px;opacity:0;pointer-events:none;transition:.3s;z-index:50;font-size:13px}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    .theme-drawer{position:fixed;inset:0;background:#48333b55;z-index:40;display:none;align-items:flex-end;justify-content:center;padding:15px}
+    .theme-drawer.open{display:flex}
+    .drawer-card{width:min(600px,100%);background:#fffaf7;border-radius:26px;padding:23px;box-shadow:0 20px 70px #51323b44;max-height:80vh;overflow:auto}
+    .theme-options{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .theme-option{height:95px;border:2px solid transparent;border-radius:16px;color:#72565d;display:flex;align-items:end;padding:10px;font-family:var(--arabic);background:linear-gradient(135deg,#f8dfe4,#fff7ef)}
+    .theme-option:nth-child(2){background:linear-gradient(135deg,#e5e1f6,#fff1f3)}
+    .theme-option:nth-child(3){background:linear-gradient(135deg,#f6e1c7,#fff9ed)}
+    .theme-option:nth-child(4){background:linear-gradient(135deg,#dcece8,#fff8f2)}
+    .theme-option.selected{border-color:#b87b89;box-shadow:0 0 0 3px #b87b8922}
+    .footer{font-family:var(--serif);letter-spacing:1px;color:#b28a91;text-align:center;margin:35px 0 0;direction:ltr}
+    @media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.hero{min-height:300px}.layout{width:calc(100% - 24px);padding-top:16px}.today-card{padding:18px}.section-head{margin-top:27px}}
+    @media(max-width:390px){.grid{gap:9px}.feature{padding:15px;min-height:145px}.feature strong{font-size:18px}.brand-name{font-size:22px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="scene" id="scene"></div>
+  <div class="particles" id="particles"></div>
+  <nav class="topbar">
+    <a class="brand" href="#" onclick="goHome();return false">
+      <span class="brand-mark">♡</span>
+      <span><span class="brand-name">SILVIA</span><span class="brand-sub">HER LITTLE UNIVERSE</span></span>
+    </a>
+    <div class="top-actions">
+      <button class="icon-btn" aria-label="اختيار الخلفية" onclick="openThemes()">✧</button>
+      <button class="icon-btn" aria-label="الرئيسية" onclick="goHome()">⌂</button>
+    </div>
+  </nav>
+
+  <main class="layout">
+    <section id="homeView">
+      <div class="hero">
+        <div class="hero-orbit"></div>
+        <div class="hero-content">
+          <div class="eyebrow">A WORLD MADE JUST FOR YOU</div>
+          <h1>SILVIA</h1>
+          <div class="arabic-title">يا سيلو، ده عالمك الجميل</div>
+          <p>مساحة صغيرة مليانة حكايات، ضحكة، أمان، وأحلام حلوة.<br>كل يوم فيها بداية جديدة تستاهل تفرحي بيها.</p>
+          <button class="primary" onclick="document.getElementById('dailyCard').scrollIntoView({behavior:'smooth'})">اكتشفي عالمك <span>♡</span></button>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div><h2>Daily Note</h2><p>رسالة اليوم — تتجدد كل يوم الساعة 5 صباحًا</p></div>
+        <span style="color:#bd9a80">✦ 01 / YOUR DAY</span>
+      </div>
+      <article class="today-card" id="dailyCard">
+        <div>
+          <div class="today-label">A LITTLE REMINDER FOR YOU</div>
+          <h3 id="dailyGreeting">صباح الخير يا سيلو 🌷</h3>
+          <p id="dailyMessage">أنتِ تستاهلي يوم هادي، وقلب مطمّن، وحاجات كتير حلوة.</p>
+        </div>
+        <div class="sun-mark">☀</div>
+      </article>
+
+      <div class="section-head">
+        <div><h2>Your Universe</h2><p>اختاري المكان اللي نفسك تزوريه النهارده</p></div>
+        <span style="color:#bd9a80">✦ 02 / EXPLORE</span>
+      </div>
+      <div class="grid">
+        <button class="feature" onclick="openPanel('memories')"><span class="arrow">↖</span><span class="feature-icon">✿</span><strong>ذكرياتنا</strong><small>صور وحكايات بتفضل جوانا</small></button>
+        <button class="feature" onclick="openPanel('music')"><span class="arrow">↖</span><span class="feature-icon">♫</span><strong>موسيقى سيلو</strong><small>الأغاني اللي بتحبيها</small></button>
+        <button class="feature" onclick="openPanel('letters')"><span class="arrow">↖</span><span class="feature-icon">✉</span><strong>رسائل ليكي</strong><small>كلام يطبطب على قلبك</small></button>
+        <button class="feature" onclick="openPanel('goals')"><span class="arrow">↖</span><span class="feature-icon">✧</span><strong>أهدافي</strong><small>خطوات صغيرة وأحلام كبيرة</small></button>
+        <button class="feature" onclick="openPanel('games')"><span class="arrow">↖</span><span class="feature-icon">♧</span><strong>وقت المرح</strong><small>أسئلة وتحديات خفيفة</small></button>
+        <button class="feature" onclick="openPanel('surprises')"><span class="arrow">↖</span><span class="feature-icon">♕</span><strong>مفاجآتي</strong><small>حاجات حلوة مستنياكي</small></button>
+      </div>
+      <div class="bottom-note">with love, for every version of you ♡</div>
+    </section>
+
+    <section id="panelView" class="panel">
+      <button class="back" onclick="goHome()">← الرجوع لعالمي</button>
+      <div class="panel-card">
+        <h2 class="panel-title" id="panelTitle">Memories</h2>
+        <p class="panel-desc" id="panelDesc"></p>
+        <div id="panelContent"></div>
+      </div>
+      <div class="footer">SILVIA · HER LITTLE UNIVERSE</div>
+    </section>
+  </main>
+
+  <div class="theme-drawer" id="themeDrawer" onclick="if(event.target===this)closeThemes()">
+    <div class="drawer-card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 style="font-family:var(--serif);font-size:29px;color:#986a79;margin:0">Choose your atmosphere</h3>
+        <button class="icon-btn" onclick="closeThemes()">×</button>
+      </div>
+      <p style="font-family:var(--arabic);color:#967d82">اختاري الجو اللي يشبه مزاجك النهارده.</p>
+      <div class="theme-options">
+        <button class="theme-option selected" data-theme="rose" onclick="setTheme('rose',this)">حديقة الورد 🌸</button>
+        <button class="theme-option" data-theme="dream" onclick="setTheme('dream',this)">سماء الأحلام ✨</button>
+        <button class="theme-option" data-theme="gold" onclick="setTheme('gold',this)">دفء الشامبين 🥂</button>
+        <button class="theme-option" data-theme="mint" onclick="setTheme('mint',this)">نسمة هادية 🦋</button>
+      </div>
+      <div class="upload-row">
+        <label class="soft-btn">ارفعي خلفية من جهازك<input hidden type="file" accept="image/*" onchange="uploadBackground(this)"></label>
+        <button class="soft-btn" onclick="resetTheme()">استعادة الخلفية الأصلية</button>
+      </div>
+      <p style="font-size:12px;color:#a58d90;line-height:1.7">الخلفيات المرفوعة في هذه النسخة تُحفظ على نفس الجهاز فقط. المزامنة بين الأجهزة ورفع الملفات للسحابة في مرحلة الربط بقاعدة البيانات.</p>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+<script>
+  const dailyMessages = [
+    "أنتِ تستاهلي يوم هادي، وقلب مطمّن، وحاجات كتير حلوة.",
+    "خدي نفس عميق وافتكري إنك أقوى من أي يوم صعب.",
+    "وجودك في حياة اللي بيحبوكي نعمة، وابتسامتك ليها حكاية.",
+    "مش لازم تنجزي كل حاجة النهارده؛ خطوة صغيرة كفاية.",
+    "افتكري إنك جميلة بروحك، بطريقتك، وبكل تفاصيلك.",
+    "يا سيلو، اتعاملي مع نفسك بحنية زي ما بتعاملي الناس اللي بتحبيهم.",
+    "كل يوم فرصة جديدة لحاجة حلوة، حتى لو كانت بسيطة جدًا.",
+    "إنتِ تستاهلي الفرح والراحة والنجاح، من غير ما تثبتي ده لحد."
+  ];
+
+  function dayKey(){
+    const now = new Date();
+    const adjusted = new Date(now.getTime() - 5*60*60*1000);
+    return adjusted.getFullYear()+"-"+String(adjusted.getMonth()+1).padStart(2,"0")+"-"+String(adjusted.getDate()).padStart(2,"0");
+  }
+  function stableIndex(str, length){
+    let h=0; for(let i=0;i<str.length;i++) h=(h*31+str.charCodeAt(i))>>>0;
+    return h%length;
+  }
+  function showDailyMessage(){
+    const key=dayKey();
+    const index=stableIndex(key,dailyMessages.length);
+    document.getElementById("dailyMessage").textContent=dailyMessages[index];
+    document.getElementById("dailyGreeting").textContent="صباح الخير يا سيلو 🌷";
+  }
+
+  const panels={
+    memories:{title:"Our Memories",desc:"كل صورة ليها حكاية، وكل حكاية ليها مكان هنا.",type:"images"},
+    music:{title:"Silvia's Playlist",desc:"ارفعي الأغاني اللي بتحبيها واسمعيها من عالمك.",type:"audio"},
+    letters:{title:"Letters for You",desc:"مساحة للرسائل اليومية والكلام الحلو.",type:"letters"},
+    goals:{title:"Little Steps, Big Dreams",desc:"أهدافك اليومية والأسبوعية تستاهل الاحتفال.",type:"goals"},
+    games:{title:"A Little Fun",desc:"استراحة صغيرة فيها لعب وأسئلة خفيفة.",type:"games"},
+    surprises:{title:"Little Surprises",desc:"المفاجآت الحلوة بتبدأ من التفاصيل.",type:"surprises"}
+  };
+  function openPanel(id){
+    const p=panels[id]; document.getElementById("homeView").style.display="none";
+    const view=document.getElementById("panelView");view.classList.add("active");
+    document.getElementById("panelTitle").textContent=p.title;
+    document.getElementById("panelDesc").textContent=p.desc;
+    const c=document.getElementById("panelContent");
+    if(p.type==="images") renderUploadPanel(c,"images","image/*","اختاري صور من جهازك","صورك وذكرياتك");
+    if(p.type==="audio") renderUploadPanel(c,"audio","audio/*","اختاري أغاني من جهازك","أغاني سيلو");
+    if(p.type==="letters") c.innerHTML='<div class="empty">رسالة اليوم بتتجدد تلقائيًا الساعة 5 صباحًا.<br>مكتبة الرسائل الكبيرة ولوحة إضافة الرسائل هتتربط في المرحلة الثانية.</div><div class="today-card" style="margin-top:14px"><div><div class="today-label">TODAY\'S NOTE</div><h3>رسالة النهارده</h3><p>'+escapeHtml(dailyMessages[stableIndex(dayKey(),dailyMessages.length)])+'</p></div><div class="sun-mark">✉</div></div>';
+    if(p.type==="goals") c.innerHTML='<div class="empty">هنا هتقدري تضيفي أهداف يومية وأسبوعية، وتتابعي نسبة إنجازك. نظام الأهداف التفاعلي الكامل في المرحلة الثانية.</div>';
+    if(p.type==="games") c.innerHTML='<div class="empty">مساحة ألعاب وأسئلة وتحديات لطيفة. هنضيف بنك الأسئلة والنقاط في المرحلة التالية.</div>';
+    if(p.type==="surprises") c.innerHTML='<div class="empty">المفاجآت المجدولة والهدايا المخفية هتكون هنا. خليكي مستعدة للحاجات الحلوة 🎁</div>';
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  function goHome(){
+    document.getElementById("panelView").classList.remove("active");
+    document.getElementById("homeView").style.display="";
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  function renderUploadPanel(container,kind,accept,label,heading){
+    const stored=JSON.parse(localStorage.getItem("silvia_"+kind)||"[]");
+    container.innerHTML='<div class="upload-row"><label class="primary">'+label+'<input hidden type="file" accept="'+accept+'" multiple onchange="handleUploads(this,\''+kind+'\')"></label></div><div class="empty">'+heading+' — الملفات اللي بتضيفيها هنا بتظهر على نفس الجهاز في النسخة التجريبية.</div><div class="media-grid" id="mediaGrid"></div>';
+    drawMedia(kind,stored);
+  }
+  function handleUploads(input,kind){
+    const files=Array.from(input.files||[]);
+    if(!files.length)return;
+    const current=JSON.parse(localStorage.getItem("silvia_"+kind)||"[]");
+    let pending=files.length;
+    files.forEach(file=>{
+      const reader=new FileReader();
+      reader.onload=()=>{
+        current.push({name:file.name,type:file.type,data:reader.result});
+        pending--;
+        if(pending===0){
+          try{
+            localStorage.setItem("silvia_"+kind,JSON.stringify(current));
+            drawMedia(kind,current);toast("اتضافت الملفات على الجهاز بنجاح ♡");
+          }catch(e){toast("حجم الملفات كبير على مساحة المتصفح. هنضيف التخزين السحابي في المرحلة التالية.");}
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+    input.value="";
+  }
+  function drawMedia(kind,items){
+    const grid=document.getElementById("mediaGrid");if(!grid)return;
+    grid.innerHTML="";
+    if(!items.length){grid.innerHTML='<div class="empty" style="grid-column:1/-1">لسه مفيش ملفات هنا. ابدئي بإضافة أول ذكرى ♡</div>';return;}
+    items.forEach((item,index)=>{
+      const div=document.createElement("div");div.className="media-item";
+      if(kind==="images"){
+        const img=document.createElement("img");img.src=item.data;img.alt=item.name;div.appendChild(img);
+      }else{
+        const audio=document.createElement("audio");audio.controls=true;audio.src=item.data;div.appendChild(audio);
+      }
+      const p=document.createElement("p");p.textContent=item.name;div.appendChild(p);
+      const del=document.createElement("button");del.className="soft-btn";del.textContent="حذف";del.style.margin="0 10px 10px";
+      del.onclick=()=>{items.splice(index,1);localStorage.setItem("silvia_"+kind,JSON.stringify(items));drawMedia(kind,items);};
+      div.appendChild(del);grid.appendChild(div);
+    });
+  }
+  function setTheme(name,button){
+    document.body.dataset.theme=name;
+    const vars={
+      rose:["#f8e9e8","#fff8f1","#f2dfe5"],
+      dream:["#ece8f7","#faf1f7","#e7e4f5"],
+      gold:["#f7eadb","#fff9ef","#f1dfc9"],
+      mint:["#e5f0ec","#f8faf5","#dcece8"]
+    }[name];
+    document.querySelector(".scene").style.background=`radial-gradient(ellipse at 15% 15%,rgba(255,255,255,.95),transparent 34%),linear-gradient(135deg,${vars[0]},${vars[1]} 52%,${vars[2]})`;
+    document.querySelectorAll(".theme-option").forEach(x=>x.classList.remove("selected"));
+    if(button)button.classList.add("selected");
+    localStorage.setItem("silvia_theme",name);
+  }
+  function resetTheme(){localStorage.removeItem("silvia_custom_bg");setTheme("rose",document.querySelector('[data-theme="rose"]'));document.querySelector(".scene").style.background="";closeThemes();}
+  function uploadBackground(input){
+    const file=input.files&&input.files[0];if(!file)return;
+    const reader=new FileReader();reader.onload=()=>{
+      try{localStorage.setItem("silvia_custom_bg",reader.result);document.querySelector(".scene").style.background=`center/cover no-repeat fixed url("${reader.result}")`;toast("الخلفية اتغيرت ♡");closeThemes();}
+      catch(e){toast("الصورة كبيرة جدًا. اختاري صورة أصغر.");}
+    };reader.readAsDataURL(file);
+  }
+  function openThemes(){document.getElementById("themeDrawer").classList.add("open")}
+  function closeThemes(){document.getElementById("themeDrawer").classList.remove("open")}
+  function toast(message){const t=document.getElementById("toast");t.textContent=message;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
+  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  function makeParticles(){
+    const host=document.getElementById("particles");
+    const symbols=["✧","♡","·","✦","❀"];
+    for(let i=0;i<22;i++){
+      const el=document.createElement("span");el.className="particle";el.textContent=symbols[i%symbols.length];
+      el.style.left=Math.random()*100+"%";el.style.animationDuration=(17+Math.random()*20)+"s";
+      el.style.animationDelay=(-Math.random()*25)+"s";el.style.fontSize=(10+Math.random()*15)+"px";
+      host.appendChild(el);
+    }
+  }
+  function restorePrefs(){
+    const theme=localStorage.getItem("silvia_theme");if(theme)setTheme(theme,document.querySelector('[data-theme="'+theme+'"]'));
+    const bg=localStorage.getItem("silvia_custom_bg");if(bg)document.querySelector(".scene").style.background=`center/cover no-repeat fixed url("${bg}")`;
+  }
+  showDailyMessage();makeParticles();restorePrefs();
+  if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
