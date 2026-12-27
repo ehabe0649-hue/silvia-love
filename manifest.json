@@ -1,0 +1,20 @@
+
+{
+  "name": "SILVIA - My Little World",
+  "short_name": "سيلو ❤️",
+  "description": "A little world made with love for Silvia",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff8f7",
+  "theme_color": "#f8e9eb",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
